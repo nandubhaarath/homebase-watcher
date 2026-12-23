@@ -1,0 +1,19 @@
+# Which listings are worth a message. Copied from the app's defaults.
+[tracker]
+alert_min_fit = 60
+never_show = "formal methods, research scientist, PhD, R&D, verification research, hardware design"
+
+[tracker_fields]
+software = true
+ml_data = true
+quant_dev = true
+infra = true
+systems = true
+tech_programme = true
+cyber = false
+data_science = false
+it_support = false
+qa = false
+tech_consulting = false
+product = false
+business_analysis = false

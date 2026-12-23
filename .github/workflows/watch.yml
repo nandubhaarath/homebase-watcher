@@ -1,0 +1,50 @@
+name: watch
+
+on:
+  schedule:
+    # not on the hour, when GitHub is busiest and runs are late or dropped
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get saved state
+        run: |
+          mkdir -p state
+          if git ls-remote --exit-code --heads origin state; then
+            git fetch -q --depth=1 origin state && git archive FETCH_HEAD | tar -x -C state
+          fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check employers
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GRAD_YEAR: ${{ secrets.GRAD_YEAR }}
+          LAPTOP_SEEN: ${{ secrets.LAPTOP_SEEN }}
+        run: python run.py
+      - name: Save state
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd state
+          git init -q -b state
+          git add -A
+          git -c user.name="watcher" -c user.email="watcher@users.noreply.github.com" commit -q -m "state"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:state

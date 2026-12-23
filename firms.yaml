@@ -1,0 +1,303 @@
+# Employers the opportunity tracker watches. One line per firm.
+# To add one, give a name and careers page; the detector fills in system and board on the next sweep.
+# priority firms are checked every 3 minutes (every 15 on GitHub Actions), the rest hourly.
+- {name: 10x Banking, system: workable, board: 10xbanking}
+- {name: Accenture, priority: true, system: workday, board: accenture/wd103/AccentureCareers}
+- {name: Adobe, system: workday, board: adobe/wd5/external_experienced}
+- {name: Adyen, system: greenhouse, board: adyen}
+- {name: Airbnb, system: greenhouse, board: airbnb}
+- {name: Airbus, system: workday, board: ag/wd3/Airbus}
+- {name: Airwallex, system: ashby, board: airwallex}
+- {name: Akuna Capital, system: greenhouse, board: akunacapital}
+- {name: Algolia, system: greenhouse, board: algolia}
+- {name: American Express, system: oracle, board: egug.fa.us2.oraclecloud.com/CX_1}
+- {name: Analog Devices, system: workday, board: analogdevices/wd1/External}
+- {name: Anduril, system: greenhouse, board: andurilindustries}
+- {name: Anthropic, priority: true, system: greenhouse, board: anthropic}
+- {name: Arctic Wolf, system: workday, board: arcticwolf/wd1/External}
+- {name: Arm, priority: true, system: radancy, board: 'https://careers.arm.com/search-jobs?acm=ALL&alrpm=ALL&ascf=[%7B%22key%22:%22custom_fields.ExperienceLevel%22,%22value%22:%22Intern%22%7D]'}
+- {name: Arqit, system: greenhouse, board: arqitlimited}
+- {name: AstraZeneca, system: eightfold, board: astrazeneca.eightfold.ai/astrazeneca.com}
+- {name: AtkinsRéalis, priority: true, system: workday, board: slihrms/wd3/careers}
+- {name: Autodesk, system: workday, board: autodesk/wd1/Ext}
+- {name: Bank of America, priority: true, system: workday, board: ghr/wd1/Lateral-US}
+- {name: Barclays, priority: true, system: radancy, board: 'https://search.jobs.barclays'}
+- {name: Bauer Media, system: workable, board: bauermediaoutdoor}
+- {name: BBC, priority: true, system: successfactors, board: 'https://careers.bbc.co.uk'}
+- {name: Beamery, system: ashby, board: beamery}
+- {name: BenevolentAI, system: workable, board: benevolentai}
+- {name: BlackRock, priority: true, system: workday, board: blackrock/wd1/BlackRock_Professional}
+- {name: BNY, system: oracle, board: eofe.fa.us2.oraclecloud.com/BNY, location_id: 300000000378281}
+- {name: Brevan Howard, system: phenom, board: 'https://careers.brevanhoward.com/gb/en'}
+- {name: Brex, system: greenhouse, board: brex}
+- {name: Broadcom, system: workday, board: broadcom/wd1/External_Career}
+- {name: Broadridge, system: workday, board: broadridge/wd5/Careers}
+- {name: BT Group, priority: true, system: successfactors, board: 'https://jobs.bt.com'}
+- {name: Cadence, system: workday, board: cadence/wd1/External_Careers}
+- {name: Cambridge Consultants, system: greenhouse, board: cambridgeconsultantslimited}
+- {name: Canonical, system: greenhouse, board: canonical}
+- {name: Canva, system: lever, board: canvasww}
+- {name: Causaly, system: ashby, board: causaly}
+- {name: Cboe Global Markets, system: phenom, board: 'https://careers.cboe.com/us/en'}
+- {name: Cerebras, system: ashby, board: cerebras}
+- {name: Checkout.com, system: ashby, board: checkout.com}
+- {name: Cisco, system: phenom, board: 'https://careers.cisco.com/global/en'}
+- {name: Civica, system: workable, board: civica-uk-ltd-1}
+- {name: Clarivate, system: phenom, board: 'https://careers.clarivate.com'}
+- {name: ClearScore, system: greenhouse, board: clearscoretechnologylimited}
+- {name: Clearwater Analytics, system: workday, board: clearwateranalytics/wd1/Clearwater_Analytics_Careers}
+- {name: Cleo, system: greenhouse, board: cleo}
+- {name: Cloudflare, system: greenhouse, board: cloudflare}
+- {name: CMC Markets, system: workday, board: cmcmarkets/wd3/CMC_Markets_Careers}
+- {name: CME Group, system: workday, board: cmegroup/wd1/cme_careers}
+- {name: Cognism, system: greenhouse, board: cognism}
+- {name: Cognizant, system: workday, board: collaborative/wd1/allopenings}
+- {name: Cohere, system: ashby, board: cohere}
+- {name: Coinbase, system: greenhouse, board: coinbase}
+- {name: ComplyAdvantage, system: greenhouse, board: complyadvantage}
+- {name: Contentful, system: greenhouse, board: contentful}
+- {name: Copper, system: lever, board: copper-company}
+- {name: Credera, system: workable, board: credera-uk}
+- {name: CrowdStrike, system: workday, board: crowdstrike/wd5/crowdstrikecareers}
+- {name: Darktrace, system: workday, board: darktrace/wd3/DarktaceExternal}
+- {name: Databricks, system: greenhouse, board: databricks}
+- {name: Datadog, system: greenhouse, board: datadog}
+- {name: Deel, system: workable, board: deel-1}
+- {name: Deliveroo, system: greenhouse, board: deliveroo}
+- {name: Dell Technologies, system: oracle, board: iawmqy.fa.ocs.oraclecloud.com/careers}
+- {name: Deloitte, priority: true, system: workday, board: deloitteie/wd3/Early_Careers}
+- {name: Deutsche Bank, priority: true, system: workday, board: db/wd3/DBWebsite}
+- {name: DHL, system: phenom, board: 'https://careers.dhl.com/global/en'}
+- {name: Diageo, system: workday, board: diageo/wd3/Diageo_Careers}
+- {name: Digital Realty, system: oracle, board: hdep.fa.us2.oraclecloud.com/CX, location_id: 300000000361400}
+- {name: Disney, system: phenom, board: 'https://join.disneycareers.com/global/en'}
+- {name: Dropbox, system: greenhouse, board: dropbox}
+- {name: DRW, priority: true, system: workable, board: drwlabs}
+- {name: Ebury, system: greenhouse, board: ebury}
+- {name: Elastic, system: greenhouse, board: elastic}
+- {name: ElevenLabs, system: ashby, board: elevenlabs}
+- {name: Elliptic, system: ashby, board: elliptic}
+- {name: Elsevier, system: workday, board: relx/wd3/ElsevierJobs}
+- {name: Entain, system: workable, board: entaingroup}
+- {name: Entrust, system: workday, board: entrust/wd1/EntrustCareers}
+- {name: Epic Games, system: greenhouse, board: epicgames}
+- {name: Equinix, system: workday, board: equinix/wd1/External}
+- {name: ExodusPoint, system: greenhouse, board: exoduspoint}
+- {name: Expedia Group, system: workday, board: expedia/wd108/search}
+- {name: Exscientia, system: greenhouse, board: recursionpharmaceuticals}
+- {name: FactSet, system: workday, board: factset/wd108/FactSetCareers}
+- {name: Faculty, system: ashby, board: faculty}
+- {name: Farfetch, system: lever, board: farfetch}
+- {name: Fidelity International, system: workday, board: fil/wd3/001}
+- {name: Figma, system: greenhouse, board: figma}
+- {name: Financial Conduct Authority, system: workday, board: fca/wd3/FCA_Careers}
+- {name: Financial Times, system: greenhouse, board: financialtimes33}
+- {name: Finastra, system: workday, board: finastra/wd3/FINC}
+- {name: Five Rings, system: greenhouse, board: fiveringsllc}
+- {name: Fivetran, system: greenhouse, board: fivetran}
+- {name: Flow Traders, system: greenhouse, board: flowtraders}
+- {name: Form3, system: greenhouse, board: form3}
+- {name: Fractile, system: ashby, board: fractile}
+- {name: Frazer-Nash Consultancy, system: workday, board: kbr/wd5/Frazer_Nash_Careers}
+- {name: FreeAgent, system: workable, board: freeagent}
+- {name: Freetrade, system: ashby, board: freetrade}
+- {name: Frontier Developments, system: lever, board: frontier, region: eu}
+- {name: Funding Circle, system: ashby, board: fundingcircle}
+- {name: GE Aerospace, system: phenom, board: 'https://careers.geaerospace.com/global/en'}
+- {name: GitLab, system: greenhouse, board: gitlab}
+- {name: GoCardless, system: greenhouse, board: gocardless}
+- {name: Goldman Sachs, priority: true, system: oracle, board: hdpc.fa.us2.oraclecloud.com/CampusHiring, location_id: 300000000228702}
+- {name: Grafana Labs, system: greenhouse, board: grafanalabs}
+- {name: Graphcore, system: greenhouse, board: graphcore}
+- {name: GSA Capital, system: greenhouse, board: gsacapital}
+- {name: Hargreaves Lansdown, system: ashby, board: hargreaves-lansdown}
+- {name: Healx, system: lever, board: healx}
+- {name: Helsing, system: greenhouse, board: helsing}
+- {name: Hewlett Packard Enterprise, system: phenom, board: 'https://careers.hpe.com/us/en'}
+- {name: HP, system: greenhouse, board: hp}
+- {name: Hudson River Trading, priority: true, system: greenhouse, board: hrttalentcommunity}
+- {name: Hugging Face, system: workable, board: huggingface}
+- {name: IG Group, system: workday, board: ig/wd103/EXT_IG}
+- {name: Illumina, system: workday, board: illumina/wd1/illumina-careers}
+- {name: IMC Trading, priority: true, system: greenhouse, board: imc}
+- {name: Immersive Labs, system: ashby, board: immersivelabs}
+- {name: Improbable, system: ashby, board: improbable}
+- {name: Instil, priority: true, system: ashby, board: instil}
+- {name: Intel, system: workday, board: intel/wd1/External}
+- {name: Intercom, system: greenhouse, board: intercom}
+- {name: Isomorphic Labs, system: greenhouse, board: isomorphiclabs}
+- {name: Jaguar Land Rover, priority: true, system: successfactors, board: 'https://www.jaguarlandrovercareers.com'}
+- {name: Jane Street, priority: true, system: greenhouse, board: janestreet}
+- {name: JD Sports, system: greenhouse, board: jdsports}
+- {name: JetBrains, system: greenhouse, board: jetbrains}
+- {name: John Lewis Partnership, system: workday, board: jlp/wd3/JLPjobs_careers}
+- {name: JPMorganChase, priority: true, system: oracle, board: jpmc.fa.oraclecloud.com/CX_1001, location_id: 300000000289276}
+- {name: Jump Trading, priority: true, system: greenhouse, board: jumptrading}
+- {name: Just Eat Takeaway, system: phenom, board: 'https://careers.justeattakeaway.com/global/en'}
+- {name: Kainos, system: phenom, board: 'https://careers.kainos.com/gb/en'}
+- {name: King, system: phenom, board: 'https://careers.king.com/us/en'}
+- {name: KPMG, priority: true, system: oracle, board: elzw.fa.em8.oraclecloud.com/CX_1001}
+- {name: Kraken Technologies, system: lever, board: octoenergy}
+- {name: Ledger, system: ashby, board: ledger}
+- {name: Leidos UK, system: workday, board: leidos/wd5/External}
+- {name: Leonardo, priority: true, system: phenom, board: 'https://careers.uk.leonardo.com/gb/en'}
+- {name: Lightmatter, system: greenhouse, board: lightmatter}
+- {name: Lloyd's of London, system: workday, board: lloyds/wd3/Lloyds-of-London}
+- {name: Lockheed Martin UK, system: eightfold, board: lockheedmartin.eightfold.ai/lockheedmartin.com}
+- {name: London Stock Exchange Group, priority: true, system: workday, board: lseg/wd3/Careers}
+- {name: Luminance, system: workable, board: luminance-1}
+- {name: Man Group, priority: true, system: greenhouse, board: mangroup}
+- {name: Marks & Spencer, system: oracle, board: fa-eqid-saasfaprod1.fa.ocs.oraclecloud.com/CX_1, location_id: 300000000425265}
+- {name: Marsh McLennan, system: phenom, board: 'https://careers.marsh.com/eu/en'}
+- {name: Marshmallow, system: ashby, board: marshmallow}
+- {name: Mastercard, priority: true, system: workday, board: mastercard/wd1/CorporateCareers}
+- {name: Millennium, priority: true, system: eightfold, board: mlp.eightfold.ai/mlp.com}
+- {name: Miro, system: ashby, board: miro}
+- {name: Mollie, system: ashby, board: mollie}
+- {name: Moneybox, system: ashby, board: moneybox}
+- {name: MongoDB, system: greenhouse, board: mongodb}
+- {name: Monzo, priority: true, system: greenhouse, board: monzo}
+- {name: Moody's, system: successfactors, board: 'https://careers.moodys.com'}
+- {name: Moonpig, system: lever, board: moonpig}
+- {name: Morgan Stanley, priority: true, system: eightfold, board: morganstanley.eightfold.ai/morganstanley.com}
+- {name: MUFG, system: workday, board: mufgub/wd3/MUFG-Careers}
+- {name: Multiverse, system: ashby, board: stackfuel}
+- {name: Murex, system: workday, board: murex/wd3/MurexCareerPage1}
+- {name: N26, system: greenhouse, board: n26}
+- {name: Napier AI, system: workable, board: napier}
+- {name: Nasdaq, system: greenhouse, board: nasdaq}
+- {name: Neo4j, system: greenhouse, board: neo4j}
+- {name: NetApp, system: eightfold, board: netapp.eightfold.ai/netapp.com}
+- {name: Netcraft, system: greenhouse, board: netcraft}
+- {name: Netlify, system: greenhouse, board: netlify}
+- {name: Nium, system: lever, board: nium}
+- {name: Nokia, system: oracle, board: fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com/CX_1}
+- {name: Northern Trust, system: workday, board: ntrs/wd1/northerntrust}
+- {name: Northrop Grumman UK, system: eightfold, board: ngc.eightfold.ai/northropgrumman.com}
+- {name: Notion, system: ashby, board: notion}
+- {name: NTT DATA, system: workday, board: nttglobaldatacenters/wd501/External}
+- {name: Nu Quantum, system: workable, board: nu-quantum}
+- {name: NVIDIA, priority: true, system: workday, board: nvidia/wd5/NVIDIAExternalCareerSite}
+- {name: OakNorth, system: ashby, board: oaknorth}
+- {name: Ocado Technology, priority: true, system: workable, board: ocadotechnology}
+- {name: Ocean Infinity, system: workable, board: ocean-infinity}
+- {name: Octopus Energy, system: lever, board: octoenergy}
+- {name: Ofcom, system: workday, board: ofcom/wd3/Ofcom_Careers}
+- {name: Okta, system: greenhouse, board: okta}
+- {name: Onfido, system: workday, board: entrust/wd1/EntrustCareers}
+- {name: OpenAI, priority: true, system: ashby, board: openai}
+- {name: Ordnance Survey, system: workday, board: ordnancesurvey/wd3/OS_Careers}
+- {name: Oxa, system: ashby, board: oxa}
+- {name: Oxford Nanopore, system: oracle, board: ejnh.fa.em2.oraclecloud.com/CX_1, location_id: 300000000294958}
+- {name: Oxford Quantum Circuits, system: workable, board: oqc}
+- {name: Paddle, system: ashby, board: paddle}
+- {name: Palantir, priority: true, system: lever, board: palantir}
+- {name: Palo Alto Networks, system: workday, board: paloaltonetworks/wd5/panwexternalcareers}
+- {name: Paramount, system: successfactors, board: 'https://careers.paramount.com'}
+- {name: PayPal, system: eightfold, board: paypal.eightfold.ai/pypl.com}
+- {name: Peak, system: greenhouse, board: peak}
+- {name: Pearson, system: oracle, board: hccz.fa.em3.oraclecloud.com/CX_2, location_id: 300000000258164}
+- {name: Perplexity, system: ashby, board: perplexity}
+- {name: Phasecraft, system: workable, board: phasecraft-1}
+- {name: Phoenix Group, system: oracle, board: fa-enor-saasfaprod1.fa.ocs.oraclecloud.com/CX, location_id: 300000000369869}
+- {name: Pipedrive, system: lever, board: pipedrive}
+- {name: Plaid, system: ashby, board: plaid}
+- {name: PlanetScale, system: greenhouse, board: planetscale}
+- {name: Pleo, system: ashby, board: pleo}
+- {name: Plum, system: workable, board: withplum}
+- {name: Point72, system: greenhouse, board: point72}
+- {name: PolyAI, system: greenhouse, board: polyai}
+- {name: Pure Storage, system: greenhouse, board: purestorage}
+- {name: PwC, priority: true, system: workday, board: pwc/wd3/Global_Experienced_Careers}
+- {name: Quadrature Capital, system: greenhouse, board: quadraturecapital}
+- {name: Quantexa, system: ashby, board: quantexa}
+- {name: Quantinuum, system: lever, board: quantinuum, region: eu}
+- {name: Qube Research & Technologies, priority: true, system: greenhouse, board: quberesearchandtechnologies}
+- {name: Rackspace, system: workday, board: rackspace/wd1/External}
+- {name: Ramp, system: ashby, board: ramp}
+- {name: Reckitt, system: successfactors, board: 'https://careers.reckitt.com'}
+- {name: Red Bull Technology, system: oracle, board: iagtme.fa.ocs.oraclecloud.com/CX_2, location_id: 300000000451026}
+- {name: Red Hat, system: workday, board: redhat/wd5/jobs}
+- {name: Redis, system: ashby, board: redis}
+- {name: RELX, system: workday, board: relx/wd3/relx}
+- {name: Renishaw, system: workday, board: renishaw/wd3/Renishaw}
+- {name: Rigetti UK, system: lever, board: rigetti}
+- {name: Rightmove, system: greenhouse, board: rightmovecareers}
+- {name: Ripple, system: greenhouse, board: ripple}
+- {name: Riverlane, system: greenhouse, board: riverlane}
+- {name: Roblox, system: greenhouse, board: roblox}
+- {name: Rockstar Games, system: greenhouse, board: rockstargames}
+- {name: Royal London, system: successfactors, board: 'https://jobs.royallondon.com'}
+- {name: Runway, system: ashby, board: runway-ml}
+- {name: S&P Global, system: workday, board: spgi/wd5/SPGI_Careers}
+- {name: Salesforce, system: workday, board: salesforce/wd12/External_Career_Site, facets: {CF_-_REC_-_LRV_-_Job_Posting_Anchor_-_Country_from_Job_Posting_Location_Extended: [29247e57dbaf46fb855b224e03170bc7]}}
+- {name: Salesloft, system: greenhouse, board: salesloft}
+- {name: Samsung, system: workday, board: sec/wd3/Samsung_Careers}
+- {name: Scale AI, system: greenhouse, board: scaleai}
+- {name: Schonfeld, system: greenhouse, board: schonfeld}
+- {name: Schroders, system: oracle, board: ekbq.fa.em2.oraclecloud.com/CX_2, location_id: 300000000304260}
+- {name: Serco, system: phenom, board: 'https://careers.serco.com/gb/en'}
+- {name: Shell, priority: true, system: workday, board: shell/wd3/shellcareers}
+- {name: SiFive, system: workday, board: sifive/wd1/sifivecareers}
+- {name: Signal AI, system: ashby, board: signal-ai}
+- {name: Sky, priority: true, system: workday, board: sky/wd3/sky_careers}
+- {name: Snowflake, system: phenom, board: 'https://careers.snowflake.com/us/en'}
+- {name: Snyk, system: ashby, board: snyk}
+- {name: Sophos, system: ashby, board: sophos}
+- {name: Sopra Steria, system: phenom, board: 'https://careers.soprasteria.co.uk/uk/en'}
+- {name: Speechmatics, system: ashby, board: speechmatics}
+- {name: Splunk, system: phenom, board: 'https://careers.cisco.com/global/en'}
+- {name: Spotify, system: lever, board: spotify}
+- {name: Squarepoint Capital, priority: true, system: greenhouse, board: squarepointcapital}
+- {name: Stability AI, system: greenhouse, board: stabilityai}
+- {name: Starling Bank, system: workable, board: starling-bank}
+- {name: State Street, system: workday, board: statestreet/wd1/Global}
+- {name: STFC, system: oracle, board: fa-evzn-saasfaukgovprod1.fa.ocs.oraclecloud.com/UKRI, location_id: 300000000471835}
+- {name: Stripe, priority: true, system: greenhouse, board: stripe}
+- {name: SumUp, system: greenhouse, board: sumup}
+- {name: Supabase, system: ashby, board: supabase}
+- {name: Synthesia, system: ashby, board: synthesia}
+- {name: Temenos, system: workday, board: temenos/wd103/Temenoscareers}
+- {name: Tenable, system: greenhouse, board: tenableinc}
+- {name: Tenstorrent, system: greenhouse, board: tenstorrent}
+- {name: Tessian, system: workday, board: proofpoint/wd5/proofpointcareers}
+- {name: Thales, system: phenom, board: 'https://careers.thalesgroup.com/global/en'}
+- {name: The Economist Group, system: greenhouse, board: theeconomistgroup}
+- {name: The Guardian, system: oracle, board: fa-euxy-saasfaprod1.fa.ocs.oraclecloud.com/CX_1, location_id: 300000000431802}
+- {name: THG, system: greenhouse, board: thgingenuity}
+- {name: Thomson Reuters, system: workday, board: thomsonreuters/wd5/External_Career_Site}
+- {name: Thought Machine, system: ashby, board: thought-machine}
+- {name: Thoughtworks, system: ashby, board: thoughtworks}
+- {name: Tide, system: greenhouse, board: tide}
+- {name: Tower Research Capital, system: greenhouse, board: towerresearchcapital}
+- {name: Tractable, system: ashby, board: tractable}
+- {name: Tradeweb, system: oracle, board: ecnf.fa.us2.oraclecloud.com/CX, location_id: 300000000345058}
+- {name: Trainline, system: ashby, board: trainline}
+- {name: Trend Micro, system: workday, board: trendmicro/wd3/External}
+- {name: TrueLayer, system: ashby, board: truelayer}
+- {name: Twilio, system: eightfold, board: app.eightfold.ai/twilio.com}
+- {name: Uber, system: oracle, board: iaziqy.fa.ocs.oraclecloud.com/UberCareers}
+- {name: Unilever, system: workday, board: unilever/wd3/Unilever_Experienced_Professionals}
+- {name: Unitary, system: workable, board: unitary}
+- {name: Unity, system: lever, board: peakgames}
+- {name: Universal Quantum, system: workable, board: universalquantum}
+- {name: V7, system: ashby, board: v7labs.com}
+- {name: Vercel, system: greenhouse, board: vercel}
+- {name: Verition Fund Management, system: greenhouse, board: veritiongroupllcinternships}
+- {name: Virgin Media O2, system: oracle, board: fa-evwi-saasfaprod1.fa.ocs.oraclecloud.com/CX_1, location_id: 300000000471835}
+- {name: Virtu Financial, system: greenhouse, board: virtu}
+- {name: Visa, priority: true, system: workday, board: visa/wd5/Visa}
+- {name: Warner Bros. Discovery, system: phenom, board: 'https://careers.wbd.com/global/en'}
+- {name: Wayve, priority: true, system: ashby, board: wayve}
+- {name: Wells Fargo, system: workday, board: wf/wd1/wellsfargojobs}
+- {name: Winton, system: greenhouse, board: winton}
+- {name: Wipro, system: successfactors, board: 'https://careers.wipro.com'}
+- {name: Wise, priority: true, system: greenhouse, board: wise}
+- {name: Workday, system: workday, board: workday/wd5/Workday}
+- {name: Workhuman, system: ashby, board: workhuman}
+- {name: Xero, system: ashby, board: xero}
+- {name: XTX Markets, priority: true, system: greenhouse, board: xtxmarketstechnologies}
+- {name: Zendesk, system: workday, board: zendesk/wd1/zendesk}
+- {name: Zoopla, system: workable, board: zoopla}
+- {name: Zopa, system: lever, board: zopa}
+- {name: ZScaler, system: greenhouse, board: zscaler}
