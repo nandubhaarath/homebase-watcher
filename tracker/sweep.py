@@ -1,4 +1,6 @@
 """Checks one firm's job system and turns its jobs into tracker listings. Shared by the app and the Actions watcher."""
+
+import json
 import logging
 import re
 import time
@@ -21,7 +23,8 @@ CLOSED_PAGE = re.compile(
     r"(?i)no longer accepting applications|(?:job|position|role|vacancy|posting|opportunity) (?:is|has been) "
     r"(?:now )?(?:closed|expired|filled|removed)|(?:job|position|role|vacancy|posting|opportunity) is no longer "
     r"available|applications? (?:are|is|have) (?:now )?closed|(?:job|position|page) (?:was )?not found|"
-    r"position has been filled|this job (?:has )?expired")
+    r"position has been filled|this job (?:has )?expired"
+)
 
 
 def link_looks_dead(status, final_url, text):
@@ -33,8 +36,10 @@ def link_looks_dead(status, final_url, text):
     if re.search(r"(?:^|&)error=", query):
         return True
     return status == 200 and bool(CLOSED_PAGE.search(text[:20000]))
-# sources that only return UK jobs: Adzuna's gb search, Reed (a UK site), and alert emails set to the UK
-UK_SOURCES = {"adzuna", "reed", "alert_email"}
+
+
+# sources that only return UK jobs: Reed (a UK site) and alert emails set to the UK
+UK_SOURCES = {"reed", "alert_email"}
 
 
 def listing_key(firm, job):
@@ -71,12 +76,25 @@ def to_listing(firm, job, today=None, grad_year=None):
     deadline = job.get("deadline") or (found.isoformat() if found else None)
     kind = classify.kind_of(job["title"], text)
     eligible, why = classify.eligibility(kind, job["title"], text, grad_year)
-    return {"key": listing_key(firm, job), "system": firm["system"], "firm": firm["name"], "company": firm["name"],
-            "title": job["title"].strip(), "url": job["url"], "location": job.get("location") or "",
-            "published": job.get("published"), "deadline": deadline, "rolling": deadlines.is_rolling(text),
-            "kind": kind, "area": classify.area_of(job["title"], text), "eligible": eligible, "eligibility": why,
-            "text": text[:12000], "programme_key": classify.programme_key(firm["name"], job["title"]),
-            "priority": bool(firm.get("priority"))}
+    return {
+        "key": listing_key(firm, job),
+        "system": firm["system"],
+        "firm": firm["name"],
+        "company": firm["name"],
+        "title": job["title"].strip(),
+        "url": job["url"],
+        "location": job.get("location") or "",
+        "published": job.get("published"),
+        "deadline": deadline,
+        "rolling": deadlines.is_rolling(text),
+        "kind": kind,
+        "area": classify.area_of(job["title"], text),
+        "eligible": eligible,
+        "eligibility": why,
+        "text": text[:12000],
+        "programme_key": classify.programme_key(firm["name"], job["title"]),
+        "priority": bool(firm.get("priority")),
+    }
 
 
 def why_dropped(firm, job):
@@ -84,7 +102,9 @@ def why_dropped(firm, job):
     uk_known = firm["system"] in UK_FILTERED and firm.get(UK_FILTERED[firm["system"]])
     title, location, text = full_title(job), job.get("location") or "", job.get("text") or ""
     if classify.NOT_EARLY.search(title):
-        return f"the title reads as a senior role, apprenticeship or graduate scheme (\"{classify.NOT_EARLY.search(title).group(0)}\")"
+        return (
+            f'the title reads as a senior role, apprenticeship or graduate scheme ("{classify.NOT_EARLY.search(title).group(0)}")'
+        )
     if not classify.is_early(title, text):
         return "the title doesn't say it's an internship, placement, spring week or insight programme"
     not_wanted = fields.why_not_wanted(title, text)
@@ -112,8 +132,17 @@ def still_wanted(listing):
 async def check_firm(f, firm):
     """{ok, error, listings, seen_ids, total, not_modified, complete, ms} for one firm."""
     start = time.perf_counter()
-    out = {"firm": firm["name"], "system": firm.get("system"), "ok": False, "error": None, "listings": [],
-           "total": 0, "not_modified": False, "complete": True, "ms": 0}
+    out = {
+        "firm": firm["name"],
+        "system": firm.get("system"),
+        "ok": False,
+        "error": None,
+        "listings": [],
+        "total": 0,
+        "not_modified": False,
+        "complete": True,
+        "ms": 0,
+    }
     reader = systems.READERS.get(firm.get("system"))
     if not reader:
         out["error"] = firm.get("detect_error") or f"no reader for {firm.get('system')}"
@@ -122,6 +151,8 @@ async def check_firm(f, firm):
         jobs = await reader(f, firm)
     except (FeedError, Blocked) as e:
         out["error"] = str(e)
+    except json.JSONDecodeError:
+        out["error"] = "sent a web page instead of its job list, the site may be down"
     except Exception as e:
         log.warning("check %s failed: %s", firm["name"], e, exc_info=True)
         out["error"] = f"{type(e).__name__}: {e}"[:200]
@@ -180,20 +211,4 @@ async def enrich(f, firm, job):
     except Exception as e:
         # the browser can fail on one page (timeouts, HTTP/2 errors): keep the job with what the feed gave
         log.warning("couldn't read details for %s (%s: %s)", job.get("url"), type(e).__name__, e)
-    return job
-    try:
-        if firm["system"] == "workday":
-            await systems.workday_detail(f, job)
-        else:
-            r = await f.get(job["url"], conditional=False)
-            if r.status_code == 200:
-                ld = systems.jsonld_jobs(r.text, r.url)
-                if ld:
-                    job["text"] = ld[0]["text"]
-                    job["published"] = job.get("published") or ld[0]["published"]
-                    job["deadline"] = job.get("deadline") or ld[0]["deadline"]
-                else:
-                    job["text"] = systems.strip_html(r.text)[:12000]
-    except (FeedError, Blocked) as e:
-        log.info("couldn't read details for %s (%s)", job.get("url"), e)
     return job

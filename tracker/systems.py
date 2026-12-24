@@ -4,6 +4,7 @@ Every reader returns a list of job dicts, or None when the feed hasn't changed s
 A job dict has: id, title, url, location, published (ISO date or None), text (description, may be empty),
 deadline (ISO date the job system gives, or None).
 """
+
 import html
 import json
 import re
@@ -55,13 +56,19 @@ async def greenhouse(f, firm):
         return None
     jobs = []
     for j in r.json().get("jobs", []):
-        jobs.append({"id": str(j["id"]), "title": j.get("title", ""), "url": j.get("absolute_url", ""),
-                     "location": (j.get("location") or {}).get("name", ""),
-                     # updated_at changes on every edit, so it's never used as the published time
-                     "published": j.get("first_published"),
-                     "deadline": (j.get("application_deadline") or "")[:10] or None,
-                     "job_type": _greenhouse_type(j.get("metadata")),
-                     "text": strip_html(html.unescape(j.get("content") or ""))})
+        jobs.append(
+            {
+                "id": str(j["id"]),
+                "title": j.get("title", ""),
+                "url": j.get("absolute_url", ""),
+                "location": (j.get("location") or {}).get("name", ""),
+                # updated_at changes on every edit, so it's never used as the published time
+                "published": j.get("first_published"),
+                "deadline": (j.get("application_deadline") or "")[:10] or None,
+                "job_type": _greenhouse_type(j.get("metadata")),
+                "text": strip_html(html.unescape(j.get("content") or "")),
+            }
+        )
     return jobs
 
 
@@ -84,11 +91,20 @@ async def lever(f, firm):
     for j in r.json():
         cats = j.get("categories") or {}
         locs = cats.get("allLocations") or [cats.get("location") or ""]
-        jobs.append({"id": j["id"], "title": j.get("text", ""), "url": j.get("hostedUrl", ""),
-                     "location": "; ".join(l for l in locs if l), "published": _iso(j.get("createdAt")),
-                     "deadline": None, "job_type": cats.get("commitment") or "",
-                     "text": (j.get("descriptionPlain") or "") + "\n" + "\n".join(
-                         strip_html(x.get("content", "")) for x in j.get("lists", []))})
+        jobs.append(
+            {
+                "id": j["id"],
+                "title": j.get("text", ""),
+                "url": j.get("hostedUrl", ""),
+                "location": "; ".join(l for l in locs if l),
+                "published": _iso(j.get("createdAt")),
+                "deadline": None,
+                "job_type": cats.get("commitment") or "",
+                "text": (j.get("descriptionPlain") or "")
+                + "\n"
+                + "\n".join(strip_html(x.get("content", "")) for x in j.get("lists", [])),
+            }
+        )
     return jobs
 
 
@@ -101,10 +117,18 @@ async def ashby(f, firm):
         if j.get("isListed") is False:
             continue
         locs = [j.get("location") or ""] + [s.get("location", "") for s in j.get("secondaryLocations") or []]
-        jobs.append({"id": j["id"], "title": (j.get("title") or "").strip(), "url": j.get("jobUrl", ""),
-                     "location": "; ".join(l for l in locs if l), "published": j.get("publishedAt"),
-                     "deadline": None, "job_type": j.get("employmentType") or "",
-                     "text": j.get("descriptionPlain") or ""})
+        jobs.append(
+            {
+                "id": j["id"],
+                "title": (j.get("title") or "").strip(),
+                "url": j.get("jobUrl", ""),
+                "location": "; ".join(l for l in locs if l),
+                "published": j.get("publishedAt"),
+                "deadline": None,
+                "job_type": j.get("employmentType") or "",
+                "text": j.get("descriptionPlain") or "",
+            }
+        )
     return jobs
 
 
@@ -115,10 +139,17 @@ async def workable(f, firm):
     jobs = []
     for j in r.json().get("jobs", []):
         locs = [", ".join(x for x in (l.get("city"), l.get("country")) if x) for l in j.get("locations") or []]
-        jobs.append({"id": j["shortcode"], "title": j.get("title", ""), "url": j.get("url", ""),
-                     "location": "; ".join(locs) or ", ".join(x for x in (j.get("city"), j.get("country")) if x),
-                     "published": j.get("published_on") or j.get("created_at"), "deadline": None,
-                     "text": strip_html(j.get("description") or "")})
+        jobs.append(
+            {
+                "id": j["shortcode"],
+                "title": j.get("title", ""),
+                "url": j.get("url", ""),
+                "location": "; ".join(locs) or ", ".join(x for x in (j.get("city"), j.get("country")) if x),
+                "published": j.get("published_on") or j.get("created_at"),
+                "deadline": None,
+                "text": strip_html(j.get("description") or ""),
+            }
+        )
     return jobs
 
 
@@ -133,18 +164,29 @@ async def workday(f, firm, max_pages=8):
     facets = firm.get("facets") or {}
     jobs, offset, total = [], 0, None
     while total is None or (offset < total and offset < max_pages * 20):
-        r = await f.post(host + api + "/jobs", json={"appliedFacets": facets, "limit": 20, "offset": offset,
-                                                     "searchText": firm.get("search", "")},
-                         headers={"Accept": "application/json"})
+        r = await f.post(
+            host + api + "/jobs",
+            json={"appliedFacets": facets, "limit": 20, "offset": offset, "searchText": firm.get("search", "")},
+            headers={"Accept": "application/json"},
+        )
         _check(r, "workday")
         data = r.json()
         total = data.get("total", 0) if total is None else total
         for j in data.get("jobPostings", []):
             path = j.get("externalPath", "")
-            jobs.append({"id": path.rsplit("_", 1)[-1] or path, "title": j.get("title", ""),
-                         "url": f"{host}/en-GB/{site}{path}", "location": j.get("locationsText", ""),
-                         "published": None, "posted_text": j.get("postedOn", ""), "deadline": None, "text": "",
-                         "detail": host + api + path})
+            jobs.append(
+                {
+                    "id": path.rsplit("_", 1)[-1] or path,
+                    "title": j.get("title", ""),
+                    "url": f"{host}/en-GB/{site}{path}",
+                    "location": j.get("locationsText", ""),
+                    "published": None,
+                    "posted_text": j.get("postedOn", ""),
+                    "deadline": None,
+                    "text": "",
+                    "detail": host + api + path,
+                }
+            )
         offset += 20
         if not data.get("jobPostings"):
             break
@@ -161,8 +203,9 @@ async def workday_detail(f, job):
     if info.get("endDate"):
         job["deadline"] = info["endDate"][:10]
     if info.get("location"):
-        job["location"] = info["location"] + ("; " + "; ".join(info["additionalLocations"])
-                                              if info.get("additionalLocations") else "")
+        job["location"] = info["location"] + (
+            "; " + "; ".join(info["additionalLocations"]) if info.get("additionalLocations") else ""
+        )
     return job
 
 
@@ -172,23 +215,36 @@ async def smartrecruiters(f, firm):
     if not _check(r, "smartrecruiters"):
         return None
     jobs = []
-    for m in re.finditer(r'(?s)<a href="(https://jobs\.smartrecruiters\.com/[^/"]+/(\d+)[^"]*)"[^>]*>\s*'
-                         r'<h4[^>]*>(.*?)</h4>\s*<p[^>]*>(.*?)</p>', r.text):
+    for m in re.finditer(
+        r'(?s)<a href="(https://jobs\.smartrecruiters\.com/[^/"]+/(\d+)[^"]*)"[^>]*>\s*'
+        r"<h4[^>]*>(.*?)</h4>\s*<p[^>]*>(.*?)</p>",
+        r.text,
+    ):
         url, jid, title, desc = m.groups()
         where = re.search(r'<span class="spl-me-1">(.*?)</span>', desc)
-        jobs.append({"id": jid, "title": strip_html(title), "url": html.unescape(url),
-                     "location": strip_html(where.group(1)) if where else "", "published": None,
-                     "deadline": None, "text": ""})
+        jobs.append(
+            {
+                "id": jid,
+                "title": strip_html(title),
+                "url": html.unescape(url),
+                "location": strip_html(where.group(1)) if where else "",
+                "published": None,
+                "deadline": None,
+                "text": "",
+            }
+        )
     return jobs
 
 
 def _oracle_url(host, site, firm, offset):
     # an empty keyword="" makes Oracle return no jobs at all, so it's only sent when there's a search word
     keyword = f'keyword="{firm["search"]}",' if firm.get("search") else ""
-    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
-            f"&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},"
-            f"{keyword}limit=100,offset={offset},sortBy=POSTING_DATES_DESC"
-            + (f",locationId={firm['location_id']}" if firm.get("location_id") else ""))
+    return (
+        f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+        f"&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber={site},"
+        f"{keyword}limit=100,offset={offset},sortBy=POSTING_DATES_DESC"
+        + (f",locationId={firm['location_id']}" if firm.get("location_id") else "")
+    )
 
 
 async def oracle(f, firm, max_pages=10):
@@ -205,11 +261,17 @@ async def oracle(f, firm, max_pages=10):
             total = items[0].get("TotalJobsCount", 0) if items else 0
         for j in page:
             locs = [j.get("PrimaryLocation") or ""] + [s.get("Name", "") for s in j.get("secondaryLocations") or []]
-            jobs.append({"id": str(j["Id"]), "title": j.get("Title", ""),
-                         "url": f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}",
-                         "location": "; ".join(l for l in locs if l), "published": j.get("PostedDate"),
-                         "deadline": (j.get("PostingEndDate") or "")[:10] or None,
-                         "text": (j.get("ShortDescriptionStr") or "") + "\n" + (j.get("ExternalResponsibilitiesStr") or "")})
+            jobs.append(
+                {
+                    "id": str(j["Id"]),
+                    "title": j.get("Title", ""),
+                    "url": f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}",
+                    "location": "; ".join(l for l in locs if l),
+                    "published": j.get("PostedDate"),
+                    "deadline": (j.get("PostingEndDate") or "")[:10] or None,
+                    "text": (j.get("ShortDescriptionStr") or "") + "\n" + (j.get("ExternalResponsibilitiesStr") or ""),
+                }
+            )
         if not page:
             break
         offset += 100
@@ -239,57 +301,56 @@ async def successfactors(f, firm):
             published = datetime.strptime(published, "%a, %d %b %Y %H:%M:%S %Z").date().isoformat()
         except ValueError:
             published = None
-        jobs.append({"id": link.rstrip("/").rsplit("/", 1)[-1], "title": _rss_tag(item, "title"), "url": link,
-                     "location": "", "published": published, "deadline": None, "text": strip_html(_rss_tag(item, "description"))})
+        jobs.append(
+            {
+                "id": link.rstrip("/").rsplit("/", 1)[-1],
+                "title": _rss_tag(item, "title"),
+                "url": link,
+                "location": "",
+                "published": published,
+                "deadline": None,
+                "text": strip_html(_rss_tag(item, "description")),
+            }
+        )
     return jobs
 
 
 async def eightfold(f, firm):
     host, domain = firm["board"].split("/")
-    r = await f.get(f"https://{host}/api/apply/v2/jobs?domain={domain}&query={quote(firm.get('search', ''))}"
-                    f"&location={quote(firm.get('location', 'United Kingdom'))}&start=0&num=100&sort_by=timestamp")
+    r = await f.get(
+        f"https://{host}/api/apply/v2/jobs?domain={domain}&query={quote(firm.get('search', ''))}"
+        f"&location={quote(firm.get('location', 'United Kingdom'))}&start=0&num=100&sort_by=timestamp"
+    )
     if not _check(r, "eightfold"):
         return None
     jobs = []
     for j in r.json().get("positions", []):
-        jobs.append({"id": str(j["id"]), "title": j.get("name", ""),
-                     "url": j.get("canonicalPositionUrl") or f"https://{host}/careers?pid={j['id']}",
-                     "location": "; ".join(j.get("locations") or [j.get("location") or ""]),
-                     "published": _iso(j["t_create"] * 1000) if j.get("t_create") else None, "deadline": None,
-                     "text": strip_html(j.get("job_description") or "")})
+        jobs.append(
+            {
+                "id": str(j["id"]),
+                "title": j.get("name", ""),
+                "url": j.get("canonicalPositionUrl") or f"https://{host}/careers?pid={j['id']}",
+                "location": "; ".join(j.get("locations") or [j.get("location") or ""]),
+                "published": _iso(j["t_create"] * 1000) if j.get("t_create") else None,
+                "deadline": None,
+                "text": strip_html(j.get("job_description") or ""),
+            }
+        )
     return jobs
-
-
-def _balanced_json(text, start):
-    depth, i, in_str, esc = 0, start, False, False
-    while i < len(text):
-        ch = text[i]
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == '"':
-                in_str = False
-        elif ch == '"':
-            in_str = True
-        elif ch in "{[":
-            depth += 1
-        elif ch in "}]":
-            depth -= 1
-            if depth == 0:
-                return text[start:i + 1]
-        i += 1
-    raise FeedError("phenom: page data was cut off")
 
 
 def _phenom_job(j, base):
     jid = str(j.get("jobId") or j.get("reqId"))
-    return {"id": jid, "title": j.get("title", ""),
-            "url": j.get("applyUrl") if not j.get("jobSeqNo") else f"{base}/job/{j['jobSeqNo']}",
-            "location": "; ".join(j.get("multi_location") or [j.get("location") or ""]),
-            "published": j.get("postedDate") or j.get("dateCreated"), "deadline": None,
-            "job_type": j.get("type") or "", "text": j.get("descriptionTeaser") or ""}
+    return {
+        "id": jid,
+        "title": j.get("title", ""),
+        "url": j.get("applyUrl") if not j.get("jobSeqNo") else f"{base}/job/{j['jobSeqNo']}",
+        "location": "; ".join(j.get("multi_location") or [j.get("location") or ""]),
+        "published": j.get("postedDate") or j.get("dateCreated"),
+        "deadline": None,
+        "job_type": j.get("type") or "",
+        "text": j.get("descriptionTeaser") or "",
+    }
 
 
 def _page_value(text, name):
@@ -309,20 +370,40 @@ async def phenom(f, firm, page_size=50, max_pages=4):
     m = re.search(r'"eagerLoadRefineSearch"\s*:\s*', first.text)
     if not m:
         raise FeedError("phenom: no search data in the page")
-    site = {"lang": _page_value(first.text, "locale"), "country": _page_value(first.text, "country"),
-            "refNum": _page_value(first.text, "refNum"), "siteType": _page_value(first.text, "siteType") or "external"}
+    site = {
+        "lang": _page_value(first.text, "locale"),
+        "country": _page_value(first.text, "country"),
+        "refNum": _page_value(first.text, "refNum"),
+        "siteType": _page_value(first.text, "siteType") or "external",
+    }
     origin = "{0.scheme}://{0.netloc}".format(urlsplit(base))
     jobs = {}
     for word in words:
         for page in range(max_pages):
-            body = {**site, "deviceType": "desktop", "pageName": "search-results", "ddoKey": "refineSearch",
-                    "from": page * page_size, "size": page_size, "jobs": True, "counts": False, "keywords": word,
-                    "global": True, "selected_fields": {}, "sortBy": "", "subsearch": "", "all_fields": [],
-                    "clearAll": False, "jdsource": "facets", "isSliderEnable": False, "pageId": "page1"}
+            body = {
+                **site,
+                "deviceType": "desktop",
+                "pageName": "search-results",
+                "ddoKey": "refineSearch",
+                "from": page * page_size,
+                "size": page_size,
+                "jobs": True,
+                "counts": False,
+                "keywords": word,
+                "global": True,
+                "selected_fields": {},
+                "sortBy": "",
+                "subsearch": "",
+                "all_fields": [],
+                "clearAll": False,
+                "jdsource": "facets",
+                "isSliderEnable": False,
+                "pageId": "page1",
+            }
             r = await f.post(f"{origin}/widgets", json=body)
             if r.status_code != 200:
                 raise FeedError(f"phenom: search answered HTTP {r.status_code}")
-            data = (r.json().get("refineSearch") or {})
+            data = r.json().get("refineSearch") or {}
             found = (data.get("data") or {}).get("jobs") or []
             for j in found:
                 job = _phenom_job(j, base)
@@ -335,7 +416,7 @@ async def phenom(f, firm, page_size=50, max_pages=4):
 def jsonld_jobs(page_text, page_url):
     """JobPosting structured data that many custom careers pages include for search engines."""
     jobs = []
-    for block in re.findall(r'(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>', page_text):
+    for block in re.findall(r"(?is)<script[^>]+application/ld\+json[^>]*>(.*?)</script>", page_text):
         try:
             data = json.loads(block.strip())
         except json.JSONDecodeError:
@@ -347,14 +428,23 @@ def jsonld_jobs(page_text, page_url):
             loc = item.get("jobLocation") or {}
             loc = loc[0] if isinstance(loc, list) and loc else loc
             addr = (loc.get("address") or {}) if isinstance(loc, dict) else {}
-            where = ", ".join(x for x in (addr.get("addressLocality"), addr.get("addressCountry"))
-                              if isinstance(x, str))
+            where = ", ".join(x for x in (addr.get("addressLocality"), addr.get("addressCountry")) if isinstance(x, str))
             url = item.get("url") or page_url
-            jobs.append({"id": str((item.get("identifier") or {}).get("value") if isinstance(item.get("identifier"), dict)
-                                   else item.get("identifier") or url),
-                         "title": item.get("title", ""), "url": url, "location": where,
-                         "published": item.get("datePosted"), "deadline": (item.get("validThrough") or "")[:10] or None,
-                         "text": strip_html(item.get("description") or "")})
+            jobs.append(
+                {
+                    "id": str(
+                        (item.get("identifier") or {}).get("value")
+                        if isinstance(item.get("identifier"), dict)
+                        else item.get("identifier") or url
+                    ),
+                    "title": item.get("title", ""),
+                    "url": url,
+                    "location": where,
+                    "published": item.get("datePosted"),
+                    "deadline": (item.get("validThrough") or "")[:10] or None,
+                    "text": strip_html(item.get("description") or ""),
+                }
+            )
     return jobs
 
 
@@ -369,28 +459,48 @@ async def page(f, firm):
     return await browser_read(firm["board"])
 
 
-JOB_WORDS = re.compile(r"(?i)\b(intern(ship)?|placement|industrial|year in industry|spring|insight|graduate|"
-                       r"engineer|developer|analyst|software|data|technology|programme|program)\b")
-
-
 _browser = None
 _browser_lock = None
 _pages = None
-GENERIC_SEGMENTS = {"students", "student", "graduates", "graduate", "early-careers", "earlycareers", "search",
-                    "jobs", "job", "careers", "vacancies", "roles", "opportunities", "internships", "placements",
-                    "programmes", "programs", "apprenticeships", "results", "all", "teams", "locations"}
+GENERIC_SEGMENTS = {
+    "students",
+    "student",
+    "graduates",
+    "graduate",
+    "early-careers",
+    "earlycareers",
+    "search",
+    "jobs",
+    "job",
+    "careers",
+    "vacancies",
+    "roles",
+    "opportunities",
+    "internships",
+    "placements",
+    "programmes",
+    "programs",
+    "apprenticeships",
+    "results",
+    "all",
+    "teams",
+    "locations",
+}
 
 
 async def _get_browser():
     global _browser, _browser_lock, _pages
     import asyncio
+
     if _browser_lock is None:
         _browser_lock = asyncio.Lock()
         from . import perf
+
         _pages = asyncio.Semaphore(perf.profile()["browser_pages"])
     async with _browser_lock:
         if _browser is None:
             from playwright.async_api import async_playwright
+
             pw = await async_playwright().start()
             # Edge comes with Windows, so there's no separate browser download that can go missing
             _browser = (pw, await pw.chromium.launch(channel="msedge"))
@@ -501,8 +611,17 @@ def _job_links(links, url):
         if not title or len(title) > 140 or href in seen or not looks_like_job_link(href, url):
             continue
         seen.add(href)
-        jobs.append({"id": href, "title": title, "url": href, "location": "", "published": None,
-                     "deadline": None, "text": "\n".join(lines[1:])})
+        jobs.append(
+            {
+                "id": href,
+                "title": title,
+                "url": href,
+                "location": "",
+                "published": None,
+                "deadline": None,
+                "text": "\n".join(lines[1:]),
+            }
+        )
     return jobs
 
 
@@ -525,6 +644,7 @@ async def rendered(url):
     """The page as a browser sees it after scripts run: final URL, HTML, and every link and iframe."""
     await check_public(url)
     from . import activity
+
     node = activity.VIA.get() if activity.VIA.get() in activity.NAMES else "careers"
     with activity.step(node, "opened a careers page in a browser"):
         return await _rendered(url)
@@ -543,8 +663,11 @@ async def _rendered(url):
 
 def static_links(page_text, page_url):
     from urllib.parse import urljoin
-    return [(strip_html(t), urljoin(page_url, html.unescape(h)))
-            for h, t in re.findall(r'(?is)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', page_text)]
+
+    return [
+        (strip_html(t), urljoin(page_url, html.unescape(h)))
+        for h, t in re.findall(r'(?is)<a[^>]+href="([^"#]+)"[^>]*>(.*?)</a>', page_text)
+    ]
 
 
 # words an early-careers listing's title nearly always has, for job systems we can only search
@@ -560,9 +683,17 @@ def radancy_jobs(page_text, base):
             continue
         seen.add(jid)
         where = re.search(r'(?s)class="job-location[^"]*"[^>]*>(.*?)<', after)
-        jobs.append({"id": jid, "title": strip_html(title), "url": base + path,
-                     "location": strip_html(where.group(1)) if where else "", "published": None,
-                     "deadline": None, "text": ""})
+        jobs.append(
+            {
+                "id": jid,
+                "title": strip_html(title),
+                "url": base + path,
+                "location": strip_html(where.group(1)) if where else "",
+                "published": None,
+                "deadline": None,
+                "text": "",
+            }
+        )
     return jobs
 
 
@@ -592,8 +723,21 @@ async def radancy(f, firm, max_pages=5):
     return jobs
 
 
-READERS = {"radancy": radancy, "avature": avature, "dayforce": dayforce, "smartrecruiters": smartrecruiters, "greenhouse": greenhouse, "lever": lever, "ashby": ashby, "workable": workable, "workday": workday,
-           "oracle": oracle, "successfactors": successfactors, "eightfold": eightfold, "phenom": phenom,
-           "page": page}
+READERS = {
+    "radancy": radancy,
+    "avature": avature,
+    "dayforce": dayforce,
+    "smartrecruiters": smartrecruiters,
+    "greenhouse": greenhouse,
+    "lever": lever,
+    "ashby": ashby,
+    "workable": workable,
+    "workday": workday,
+    "oracle": oracle,
+    "successfactors": successfactors,
+    "eightfold": eightfold,
+    "phenom": phenom,
+    "page": page,
+}
 
 __all__ = ["READERS", "FeedError", "Blocked", "workday_detail", "strip_html", "jsonld_jobs"]

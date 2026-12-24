@@ -2,6 +2,7 @@
 
 Only uses httpx and the standard library, so the same file runs in the GitHub Actions watcher.
 """
+
 import asyncio
 import ipaddress
 import logging
@@ -19,13 +20,14 @@ log = logging.getLogger("homebase.tracker.fetch")
 USER_AGENT = "homebase-tracker/0.1 (personal job watcher; one request per site at a time)"
 # job systems that rate-limit across all their customers' sites, so every site on them shares one
 # queue, one request at a time, with this many seconds between requests
-SLOW_GROUPS = {"myworkdayjobs.com": 4.0, "oraclecloud.com": 2.0, "workable.com": 2.0, "successfactors": 2.0,
-               "avature.net": 2.0}
+SLOW_GROUPS = {"myworkdayjobs.com": 4.0, "oraclecloud.com": 2.0, "workable.com": 2.0, "successfactors": 2.0, "avature.net": 2.0}
 ROBOTS_HOURS = 24
 # a bot check won't clear in a few minutes, so a site showing one is left alone for an hour
 BOT_CHECK_WAIT = 3600
-BOT_CHECK = re.compile(r"(?i)security check|enable javascript and cookies|captcha|challenges\.cloudflare\.com|"
-                       r"are you a robot|just a moment\.\.\.")
+BOT_CHECK = re.compile(
+    r"(?i)security check|enable javascript and cookies|captcha|challenges\.cloudflare\.com|"
+    r"are you a robot|just a moment\.\.\."
+)
 
 
 def looks_like_bot_check(text):
@@ -48,8 +50,8 @@ class TooBig(Blocked):
     """The answer was bigger than any job feed should be, so it was cut off and not read."""
 
 
-# the biggest real feeds (a large firm's whole job list as JSON) are a few MB
-MAX_BYTES = 8_000_000
+# measured 24 Dec: OpenAI 14.6 MB, Anthropic 11.2 MB. Anduril (47.6 MB) stays over the limit
+MAX_BYTES = 20_000_000
 
 
 async def _read_capped(response):
@@ -70,8 +72,7 @@ async def check_public(url):
     if parts.scheme != "https" or not parts.hostname:
         raise Unsafe(f"only https links are fetched, not {parts.scheme or 'this'}: {url[:100]}")
     try:
-        infos = await asyncio.get_running_loop().getaddrinfo(parts.hostname, parts.port or 443,
-                                                             type=socket.SOCK_STREAM)
+        infos = await asyncio.get_running_loop().getaddrinfo(parts.hostname, parts.port or 443, type=socket.SOCK_STREAM)
     except socket.gaierror as e:
         raise Unsafe(f"{parts.hostname} doesn't resolve ({e.strerror})") from e
     for info in infos:
@@ -95,6 +96,7 @@ class Result:
 
     def json(self):
         import json
+
         return json.loads(self.text)
 
 
@@ -108,8 +110,13 @@ class Fetcher:
     def __init__(self, validators=None, max_total=24, timeout=20):
         # validators: {url: {"etag": ..., "last_modified": ...}} kept by the caller between runs
         self.validators = validators if validators is not None else {}
-        self.client = net.client(timeout=timeout, follow_redirects=True, headers={"User-Agent": USER_AGENT},
-                                 http2=False, event_hooks={"request": [_guard]})
+        self.client = net.client(
+            timeout=timeout,
+            follow_redirects=True,
+            headers={"User-Agent": USER_AGENT},
+            http2=False,
+            event_hooks={"request": [_guard]},
+        )
         self.total = asyncio.Semaphore(max_total)
         self.host_locks = {}
         self.host_last = {}

@@ -1,10 +1,28 @@
 """Finds the closing date in a job ad, and whether it's rolling recruitment."""
+
 import re
 from datetime import date, timedelta
 
-MONTHS = {m: i for i, m in enumerate(
-    ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
-     "november", "december"], 1)}
+MONTHS = {
+    m: i
+    for i, m in enumerate(
+        [
+            "january",
+            "february",
+            "march",
+            "april",
+            "may",
+            "june",
+            "july",
+            "august",
+            "september",
+            "october",
+            "november",
+            "december",
+        ],
+        1,
+    )
+}
 MONTHS.update({m[:3]: i for m, i in list(MONTHS.items())})
 MONTHS["sept"] = 9
 
@@ -23,12 +41,14 @@ DATE_FORMS = [
 DEADLINE_WORDS = re.compile(
     r"(?i)(closing date|deadline|applications? (?:will )?close|closes? on|close on|apply (?:by|before)|"
     r"submit (?:your application|applications?) by|application window closes|open until|accepting applications until|"
-    r"no later than|closes?:)")
+    r"no later than|closes?:)"
+)
 ROLLING = re.compile(
     r"(?i)(rolling (?:basis|recruitment|applications?|deadline)|on a rolling|reviewed? (?:applications )?as (?:they are |they're )?received|"
     r"(?:may|might|will|could) close (?:early|before)|close (?:the (?:role|vacancy|position) )?early|apply early|"
     r"early applications? (?:is|are) (?:strongly )?(?:encouraged|advised|recommended)|"
-    r"reserve the right to close|once (?:we have|we've) (?:received )?(?:enough|sufficient)|as soon as possible to avoid)")
+    r"reserve the right to close|once (?:we have|we've) (?:received )?(?:enough|sufficient)|as soon as possible to avoid)"
+)
 
 
 def _make(kind, g, ref):
@@ -74,7 +94,7 @@ def find_deadline(text, ref=None):
         return None
     found = []
     for m in DEADLINE_WORDS.finditer(text):
-        snippet = text[m.end():m.end() + 80]
+        snippet = text[m.end() : m.end() + 80]
         d = first_date(snippet, ref)
         # a closing date years away, or long before the ad was posted, is something else (a start date, a typo)
         if d and ref - timedelta(days=365) <= d <= date(ref.year + 2, 12, 31):
@@ -91,7 +111,7 @@ def said_as_deadline(d, text, ref=None):
     ref = ref or date.today()
     for kind, pattern in DATE_FORMS:
         for m in re.finditer(pattern, text or "", re.I):
-            if _make(kind, m.groups(), ref) == d and NEAR_CLOSING.search(text[max(0, m.start() - 60):m.start()]):
+            if _make(kind, m.groups(), ref) == d and NEAR_CLOSING.search(text[max(0, m.start() - 60) : m.start()]):
                 return True
     return False
 

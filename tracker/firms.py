@@ -1,4 +1,5 @@
 """firms.yaml: every employer the tracker watches, one line each, filled in by the detector."""
+
 import copy
 import os
 import tempfile
@@ -9,8 +10,22 @@ import yaml
 Loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 _cache = {}  # path -> (modified time, size, firms)
 
-FIELDS = ["name", "careers", "priority", "added", "found_via", "system", "board", "region", "facets",
-          "location_id", "search", "early_url", "detect_error", "checked"]
+FIELDS = [
+    "name",
+    "careers",
+    "priority",
+    "added",
+    "found_via",
+    "system",
+    "board",
+    "region",
+    "facets",
+    "location_id",
+    "search",
+    "early_url",
+    "detect_error",
+    "checked",
+]
 HEADER = """# Employers the opportunity tracker watches. One line per firm.
 # To add one, give a name and careers page; the detector fills in system and board on the next sweep.
 # priority firms are checked every 3 minutes (every 15 on GitHub Actions), the rest hourly.
@@ -34,8 +49,7 @@ def load(path):
 def _line(firm):
     ordered = {k: firm[k] for k in FIELDS if firm.get(k) not in (None, "", False, {})}
     ordered.update({k: v for k, v in firm.items() if k not in FIELDS and v not in (None, "", False, {})})
-    return "- " + yaml.safe_dump(ordered, default_flow_style=True, sort_keys=False, allow_unicode=True,
-                                 width=10_000).strip()
+    return "- " + yaml.safe_dump(ordered, default_flow_style=True, sort_keys=False, allow_unicode=True, width=10_000).strip()
 
 
 def save(path, firms):
