@@ -13,6 +13,7 @@ _cache = {}  # path -> (modified time, size, firms)
 FIELDS = [
     "name",
     "careers",
+    "sector",
     "priority",
     "added",
     "found_via",
@@ -26,8 +27,34 @@ FIELDS = [
     "detect_error",
     "checked",
 ]
+# what kind of employer each firm is. Jarvis filters "the bank ones" with this
+SECTORS = [
+    "bank",
+    "trading",
+    "investment",
+    "insurance",
+    "market data",
+    "fintech",
+    "consulting",
+    "defence and aerospace",
+    "chips and hardware",
+    "quantum",
+    "AI",
+    "security",
+    "software",
+    "games",
+    "betting",
+    "media",
+    "shops and travel",
+    "energy",
+    "telecoms",
+    "cars and transport",
+    "engineering",
+    "health and science",
+    "public",
+]
 HEADER = """# Employers the opportunity tracker watches. One line per firm.
-# To add one, give a name and careers page; the detector fills in system and board on the next sweep.
+# To add one, give a name, careers page and sector (one of SECTORS in app/tracker/firms.py); the detector fills in system and board on the next sweep.
 # priority firms are checked every 3 minutes (every 15 on GitHub Actions), the rest hourly.
 """
 

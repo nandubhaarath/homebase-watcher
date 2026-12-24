@@ -26,8 +26,10 @@ STRONG_TECH = re.compile(
     r"computer science|computing|compilers?|formal methods|programming languages?)\b"
 )
 
+# "industrial" alone isn't enough: "Industrial Engineer" is a permanent job
+INDUSTRIAL = r"industrial (?:year|trainee(?:ship)?|student|undergraduate|attachment|experience)"
 EARLY = re.compile(
-    r"(?i)\b(intern(?:ship)?s?|placement|industrial|year in industry|sandwich|spring (?:week|insight|programme|intern)|"
+    rf"(?i)\b(intern(?:ship)?s?|placement|{INDUSTRIAL}|year in industry|sandwich|spring (?:week|insight|programme|intern)|"
     r"insight (?:day|days|week|programme|program|event)|discovery (?:day|week|programme|program)|off[- ]cycle|"
     r"summer (?:analyst|associate|student|programme|program)|work experience|undergraduate programme|"
     r"student programme|co-?op)\b"
@@ -48,7 +50,7 @@ KINDS = [
     (
         "placement",
         re.compile(
-            r"(?i)placement|industrial|year in industry|sandwich|12[- ]month|year[- ]long|"
+            rf"(?i)placement|{INDUSTRIAL}|year in industry|sandwich|12[- ]month|year[- ]long|"
             r"\b(?:9|10|11|12|13|14|15)[- ]months?\b"
         ),
     ),

@@ -1,5 +1,5 @@
 # Employers the opportunity tracker watches. One line per firm.
-# To add one, give a name and careers page; the detector fills in system and board on the next sweep.
+# To add one, give a name, careers page and sector (one of SECTORS in app/tracker/firms.py); the detector fills in system and board on the next sweep.
 # priority firms are checked every 3 minutes (every 15 on GitHub Actions), the rest hourly.
 - {name: 10x Banking, system: workable, board: 10xbanking}
 - {name: Accenture, priority: true, system: workday, board: accenture/wd103/AccentureCareers}
