@@ -1,0 +1,1125 @@
+{
+"10x Banking": {
+"at": 1798909100,
+"seeded": true
+},
+"Accenture": {
+"at": 1798909100
+},
+"Adobe": {
+"at": 1798909100
+},
+"Adyen": {
+"at": 1798909100,
+"seeded": true
+},
+"Airbnb": {
+"at": 1798909100,
+"seeded": true
+},
+"Airbus": {
+"at": 1798909100
+},
+"Airwallex": {
+"at": 1798909100,
+"seeded": true
+},
+"Akuna Capital": {
+"at": 1798909100,
+"seeded": true
+},
+"Algolia": {
+"at": 1798909100,
+"seeded": true
+},
+"American Express": {
+"at": 1798909100,
+"seeded": true
+},
+"Analog Devices": {
+"at": 1798909100
+},
+"Anduril": {
+"at": 1798909100
+},
+"Anthropic": {
+"at": 1798909100,
+"seeded": true
+},
+"Arctic Wolf": {
+"at": 1798909100
+},
+"Arm": {
+"at": 1798909100,
+"seeded": true
+},
+"Arqit": {
+"at": 1798909100,
+"seeded": true
+},
+"AstraZeneca": {
+"at": 1798909100
+},
+"AtkinsR\u00e9alis": {
+"at": 1798909100
+},
+"Autodesk": {
+"at": 1798909100
+},
+"BBC": {
+"at": 1798909100,
+"seeded": true
+},
+"BNY": {
+"at": 1798909100,
+"seeded": true
+},
+"BT Group": {
+"at": 1798909100,
+"seeded": true
+},
+"Bank of America": {
+"at": 1798909100
+},
+"Barclays": {
+"at": 1798909100,
+"seeded": true
+},
+"Bauer Media": {
+"at": 1798909100,
+"seeded": true
+},
+"Beamery": {
+"at": 1798909100,
+"seeded": true
+},
+"BenevolentAI": {
+"at": 1798909100,
+"seeded": true
+},
+"BlackRock": {
+"at": 1798909100
+},
+"Brevan Howard": {
+"at": 1798909100,
+"seeded": true
+},
+"Brex": {
+"at": 1798909100,
+"seeded": true
+},
+"Broadcom": {
+"at": 1798909100
+},
+"Broadridge": {
+"at": 1798909100
+},
+"CMC Markets": {
+"at": 1798909100
+},
+"CME Group": {
+"at": 1798909100
+},
+"Cadence": {
+"at": 1798909100
+},
+"Cambridge Consultants": {
+"at": 1798909100,
+"seeded": true
+},
+"Canonical": {
+"at": 1798909100,
+"seeded": true
+},
+"Canva": {
+"at": 1798909100,
+"seeded": true
+},
+"Causaly": {
+"at": 1798909100,
+"seeded": true
+},
+"Cboe Global Markets": {
+"at": 1798909100,
+"seeded": true
+},
+"Cerebras": {
+"at": 1798909100,
+"seeded": true
+},
+"Checkout.com": {
+"at": 1798909100,
+"seeded": true
+},
+"Cisco": {
+"at": 1798909100,
+"seeded": true
+},
+"Civica": {
+"at": 1798909100,
+"seeded": true
+},
+"Clarivate": {
+"at": 1798909100,
+"seeded": true
+},
+"ClearScore": {
+"at": 1798909100,
+"seeded": true
+},
+"Clearwater Analytics": {
+"at": 1798909100
+},
+"Cleo": {
+"at": 1798909100,
+"seeded": true
+},
+"Cloudflare": {
+"at": 1798909100,
+"seeded": true
+},
+"Cognism": {
+"at": 1798909100,
+"seeded": true
+},
+"Cognizant": {
+"at": 1798909100
+},
+"Cohere": {
+"at": 1798909100,
+"seeded": true
+},
+"Coinbase": {
+"at": 1798909100,
+"seeded": true
+},
+"ComplyAdvantage": {
+"at": 1798909100,
+"seeded": true
+},
+"Contentful": {
+"at": 1798909100,
+"seeded": true
+},
+"Copper": {
+"at": 1798909100,
+"seeded": true
+},
+"Credera": {
+"at": 1798909100,
+"seeded": true
+},
+"CrowdStrike": {
+"at": 1798909100
+},
+"DHL": {
+"at": 1798909100,
+"seeded": true
+},
+"DRW": {
+"at": 1798909100,
+"seeded": true
+},
+"Darktrace": {
+"at": 1798909100
+},
+"Databricks": {
+"at": 1798909100,
+"seeded": true
+},
+"Datadog": {
+"at": 1798909100,
+"seeded": true
+},
+"Deel": {
+"at": 1798909100,
+"seeded": true
+},
+"Deliveroo": {
+"at": 1798909100,
+"seeded": true
+},
+"Dell Technologies": {
+"at": 1798909100,
+"seeded": true
+},
+"Deloitte": {
+"at": 1798909100
+},
+"Deutsche Bank": {
+"at": 1798909100
+},
+"Diageo": {
+"at": 1798909100
+},
+"Digital Realty": {
+"at": 1798909100,
+"seeded": true
+},
+"Disney": {
+"at": 1798909100,
+"seeded": true
+},
+"Dropbox": {
+"at": 1798909100,
+"seeded": true
+},
+"Ebury": {
+"at": 1798909100,
+"seeded": true
+},
+"Elastic": {
+"at": 1798909100,
+"seeded": true
+},
+"ElevenLabs": {
+"at": 1798909100,
+"seeded": true
+},
+"Elliptic": {
+"at": 1798909100,
+"seeded": true
+},
+"Elsevier": {
+"at": 1798909100
+},
+"Entain": {
+"at": 1798909100,
+"seeded": true
+},
+"Entrust": {
+"at": 1798909100
+},
+"Epic Games": {
+"at": 1798909100,
+"seeded": true
+},
+"Equinix": {
+"at": 1798909100
+},
+"ExodusPoint": {
+"at": 1798909100,
+"seeded": true
+},
+"Expedia Group": {
+"at": 1798909100
+},
+"Exscientia": {
+"at": 1798909100,
+"seeded": true
+},
+"FactSet": {
+"at": 1798909100
+},
+"Faculty": {
+"at": 1798909100,
+"seeded": true
+},
+"Farfetch": {
+"at": 1798909100,
+"seeded": true
+},
+"Fidelity International": {
+"at": 1798909100
+},
+"Figma": {
+"at": 1798909100,
+"seeded": true
+},
+"Financial Conduct Authority": {
+"at": 1798909100
+},
+"Financial Times": {
+"at": 1798909100,
+"seeded": true
+},
+"Finastra": {
+"at": 1798909100
+},
+"Five Rings": {
+"at": 1798909100,
+"seeded": true
+},
+"Fivetran": {
+"at": 1798909100,
+"seeded": true
+},
+"Flow Traders": {
+"at": 1798909100,
+"seeded": true
+},
+"Form3": {
+"at": 1798909100,
+"seeded": true
+},
+"Fractile": {
+"at": 1798909100,
+"seeded": true
+},
+"Frazer-Nash Consultancy": {
+"at": 1798909100
+},
+"FreeAgent": {
+"at": 1798909100,
+"seeded": true
+},
+"Freetrade": {
+"at": 1798909100,
+"seeded": true
+},
+"Frontier Developments": {
+"at": 1798909100,
+"seeded": true
+},
+"Funding Circle": {
+"at": 1798909100,
+"seeded": true
+},
+"GE Aerospace": {
+"at": 1798909100,
+"seeded": true
+},
+"GSA Capital": {
+"at": 1798909100,
+"seeded": true
+},
+"GitLab": {
+"at": 1798909100,
+"seeded": true
+},
+"GoCardless": {
+"at": 1798909100,
+"seeded": true
+},
+"Goldman Sachs": {
+"at": 1798909100,
+"seeded": true
+},
+"Grafana Labs": {
+"at": 1798909100,
+"seeded": true
+},
+"Graphcore": {
+"at": 1798909100,
+"seeded": true
+},
+"HP": {
+"at": 1798909100,
+"seeded": true
+},
+"Hargreaves Lansdown": {
+"at": 1798909100,
+"seeded": true
+},
+"Healx": {
+"at": 1798909100,
+"seeded": true
+},
+"Helsing": {
+"at": 1798909100,
+"seeded": true
+},
+"Hewlett Packard Enterprise": {
+"at": 1798909100,
+"seeded": true
+},
+"Hudson River Trading": {
+"at": 1798909100,
+"seeded": true
+},
+"Hugging Face": {
+"at": 1798909100,
+"seeded": true
+},
+"IG Group": {
+"at": 1798909100
+},
+"IMC Trading": {
+"at": 1798909100,
+"seeded": true
+},
+"Illumina": {
+"at": 1798909100
+},
+"Immersive Labs": {
+"at": 1798909100,
+"seeded": true
+},
+"Improbable": {
+"at": 1798909100,
+"seeded": true
+},
+"Instil": {
+"at": 1798909100,
+"seeded": true
+},
+"Intel": {
+"at": 1798909100
+},
+"Intercom": {
+"at": 1798909100,
+"seeded": true
+},
+"Isomorphic Labs": {
+"at": 1798909100,
+"seeded": true
+},
+"JD Sports": {
+"at": 1798909100,
+"seeded": true
+},
+"JPMorganChase": {
+"at": 1798909100,
+"seeded": true
+},
+"Jaguar Land Rover": {
+"at": 1798909100,
+"seeded": true
+},
+"Jane Street": {
+"at": 1798909100,
+"seeded": true
+},
+"JetBrains": {
+"at": 1798909100,
+"seeded": true
+},
+"John Lewis Partnership": {
+"at": 1798909100
+},
+"Jump Trading": {
+"at": 1798909100,
+"seeded": true
+},
+"Just Eat Takeaway": {
+"at": 1798909100,
+"seeded": true
+},
+"KPMG": {
+"at": 1798909100,
+"seeded": true
+},
+"Kainos": {
+"at": 1798909100,
+"seeded": true
+},
+"King": {
+"at": 1798909100,
+"seeded": true
+},
+"Kraken Technologies": {
+"at": 1798909100,
+"seeded": true
+},
+"Ledger": {
+"at": 1798909100,
+"seeded": true
+},
+"Leidos UK": {
+"at": 1798909100
+},
+"Leonardo": {
+"at": 1798909100,
+"seeded": true
+},
+"Lightmatter": {
+"at": 1798909100,
+"seeded": true
+},
+"Lloyd's of London": {
+"at": 1798909100
+},
+"Lockheed Martin UK": {
+"at": 1798909100
+},
+"London Stock Exchange Group": {
+"at": 1798909100
+},
+"Luminance": {
+"at": 1798909100,
+"seeded": true
+},
+"MUFG": {
+"at": 1798909100
+},
+"Man Group": {
+"at": 1798909100,
+"seeded": true
+},
+"Marks & Spencer": {
+"at": 1798909100,
+"seeded": true
+},
+"Marsh McLennan": {
+"at": 1798909100,
+"seeded": true
+},
+"Marshmallow": {
+"at": 1798909100,
+"seeded": true
+},
+"Mastercard": {
+"at": 1798909100
+},
+"Millennium": {
+"at": 1798909100
+},
+"Miro": {
+"at": 1798909100,
+"seeded": true
+},
+"Mollie": {
+"at": 1798909100,
+"seeded": true
+},
+"Moneybox": {
+"at": 1798909100,
+"seeded": true
+},
+"MongoDB": {
+"at": 1798909100,
+"seeded": true
+},
+"Monzo": {
+"at": 1798909100,
+"seeded": true
+},
+"Moody's": {
+"at": 1798909100,
+"seeded": true
+},
+"Moonpig": {
+"at": 1798909100,
+"seeded": true
+},
+"Morgan Stanley": {
+"at": 1798909100
+},
+"Multiverse": {
+"at": 1798909100,
+"seeded": true
+},
+"Murex": {
+"at": 1798909100
+},
+"N26": {
+"at": 1798909100,
+"seeded": true
+},
+"NTT DATA": {
+"at": 1798909100
+},
+"NVIDIA": {
+"at": 1798909100
+},
+"Napier AI": {
+"at": 1798909100,
+"seeded": true
+},
+"Nasdaq": {
+"at": 1798909100,
+"seeded": true
+},
+"Neo4j": {
+"at": 1798909100,
+"seeded": true
+},
+"NetApp": {
+"at": 1798909100
+},
+"Netcraft": {
+"at": 1798909100,
+"seeded": true
+},
+"Netlify": {
+"at": 1798909100,
+"seeded": true
+},
+"Nium": {
+"at": 1798909100,
+"seeded": true
+},
+"Nokia": {
+"at": 1798909100,
+"seeded": true
+},
+"Northern Trust": {
+"at": 1798909100
+},
+"Northrop Grumman UK": {
+"at": 1798909100
+},
+"Notion": {
+"at": 1798909100,
+"seeded": true
+},
+"Nu Quantum": {
+"at": 1798909100,
+"seeded": true
+},
+"OakNorth": {
+"at": 1798909100,
+"seeded": true
+},
+"Ocado Technology": {
+"at": 1798909100,
+"seeded": true
+},
+"Ocean Infinity": {
+"at": 1798909100,
+"seeded": true
+},
+"Octopus Energy": {
+"at": 1798909100,
+"seeded": true
+},
+"Ofcom": {
+"at": 1798909100
+},
+"Okta": {
+"at": 1798909100,
+"seeded": true
+},
+"Onfido": {
+"at": 1798909100
+},
+"OpenAI": {
+"at": 1798909100,
+"seeded": true
+},
+"Ordnance Survey": {
+"at": 1798909100
+},
+"Oxa": {
+"at": 1798909100,
+"seeded": true
+},
+"Oxford Nanopore": {
+"at": 1798909100,
+"seeded": true
+},
+"Oxford Quantum Circuits": {
+"at": 1798909100,
+"seeded": true
+},
+"Paddle": {
+"at": 1798909100,
+"seeded": true
+},
+"Palantir": {
+"at": 1798909100,
+"seeded": true
+},
+"Palo Alto Networks": {
+"at": 1798909100
+},
+"Paramount": {
+"at": 1798909100,
+"seeded": true
+},
+"PayPal": {
+"at": 1798909100
+},
+"Peak": {
+"at": 1798909100,
+"seeded": true
+},
+"Pearson": {
+"at": 1798909100,
+"seeded": true
+},
+"Perplexity": {
+"at": 1798909100,
+"seeded": true
+},
+"Phasecraft": {
+"at": 1798909100,
+"seeded": true
+},
+"Phoenix Group": {
+"at": 1798909100,
+"seeded": true
+},
+"Pipedrive": {
+"at": 1798909100,
+"seeded": true
+},
+"Plaid": {
+"at": 1798909100,
+"seeded": true
+},
+"PlanetScale": {
+"at": 1798909100,
+"seeded": true
+},
+"Pleo": {
+"at": 1798909100,
+"seeded": true
+},
+"Plum": {
+"at": 1798909100,
+"seeded": true
+},
+"Point72": {
+"at": 1798909100,
+"seeded": true
+},
+"PolyAI": {
+"at": 1798909100,
+"seeded": true
+},
+"Pure Storage": {
+"at": 1798909100,
+"seeded": true
+},
+"PwC": {
+"at": 1798909100
+},
+"Quadrature Capital": {
+"at": 1798909100,
+"seeded": true
+},
+"Quantexa": {
+"at": 1798909100,
+"seeded": true
+},
+"Quantinuum": {
+"at": 1798909100,
+"seeded": true
+},
+"Qube Research & Technologies": {
+"at": 1798909100,
+"seeded": true
+},
+"RELX": {
+"at": 1798909100
+},
+"Rackspace": {
+"at": 1798909100
+},
+"Ramp": {
+"at": 1798909100,
+"seeded": true
+},
+"Reckitt": {
+"at": 1798909100,
+"seeded": true
+},
+"Red Bull Technology": {
+"at": 1798909100,
+"seeded": true
+},
+"Red Hat": {
+"at": 1798909100
+},
+"Redis": {
+"at": 1798909100,
+"seeded": true
+},
+"Renishaw": {
+"at": 1798909100
+},
+"Rigetti UK": {
+"at": 1798909100,
+"seeded": true
+},
+"Rightmove": {
+"at": 1798909100,
+"seeded": true
+},
+"Ripple": {
+"at": 1798909100,
+"seeded": true
+},
+"Riverlane": {
+"at": 1798909100,
+"seeded": true
+},
+"Roblox": {
+"at": 1798909100,
+"seeded": true
+},
+"Rockstar Games": {
+"at": 1798909100,
+"seeded": true
+},
+"Royal London": {
+"at": 1798909100,
+"seeded": true
+},
+"Runway": {
+"at": 1798909100,
+"seeded": true
+},
+"S&P Global": {
+"at": 1798909100
+},
+"STFC": {
+"at": 1798909100,
+"seeded": true
+},
+"Salesforce": {
+"at": 1798909100
+},
+"Salesloft": {
+"at": 1798909100,
+"seeded": true
+},
+"Samsung": {
+"at": 1798909100
+},
+"Scale AI": {
+"at": 1798909100,
+"seeded": true
+},
+"Schonfeld": {
+"at": 1798909100,
+"seeded": true
+},
+"Schroders": {
+"at": 1798909100,
+"seeded": true
+},
+"Serco": {
+"at": 1798909100,
+"seeded": true
+},
+"Shell": {
+"at": 1798909100
+},
+"SiFive": {
+"at": 1798909100
+},
+"Signal AI": {
+"at": 1798909100,
+"seeded": true
+},
+"Sky": {
+"at": 1798909100
+},
+"Snowflake": {
+"at": 1798909100,
+"seeded": true
+},
+"Snyk": {
+"at": 1798909100,
+"seeded": true
+},
+"Sophos": {
+"at": 1798909100,
+"seeded": true
+},
+"Sopra Steria": {
+"at": 1798909100,
+"seeded": true
+},
+"Speechmatics": {
+"at": 1798909100,
+"seeded": true
+},
+"Splunk": {
+"at": 1798909100,
+"seeded": true
+},
+"Spotify": {
+"at": 1798909100,
+"seeded": true
+},
+"Squarepoint Capital": {
+"at": 1798909100,
+"seeded": true
+},
+"Stability AI": {
+"at": 1798909100,
+"seeded": true
+},
+"Starling Bank": {
+"at": 1798909100,
+"seeded": true
+},
+"State Street": {
+"at": 1798909100
+},
+"Stripe": {
+"at": 1798909100,
+"seeded": true
+},
+"SumUp": {
+"at": 1798909100,
+"seeded": true
+},
+"Supabase": {
+"at": 1798909100,
+"seeded": true
+},
+"Synthesia": {
+"at": 1798909100,
+"seeded": true
+},
+"THG": {
+"at": 1798909100,
+"seeded": true
+},
+"Temenos": {
+"at": 1798909100
+},
+"Tenable": {
+"at": 1798909100,
+"seeded": true
+},
+"Tenstorrent": {
+"at": 1798909100,
+"seeded": true
+},
+"Tessian": {
+"at": 1798909100
+},
+"Thales": {
+"at": 1798909100,
+"seeded": true
+},
+"The Economist Group": {
+"at": 1798909100,
+"seeded": true
+},
+"The Guardian": {
+"at": 1798909100,
+"seeded": true
+},
+"Thomson Reuters": {
+"at": 1798909100
+},
+"Thought Machine": {
+"at": 1798909100,
+"seeded": true
+},
+"Thoughtworks": {
+"at": 1798909100,
+"seeded": true
+},
+"Tide": {
+"at": 1798909100,
+"seeded": true
+},
+"Tower Research Capital": {
+"at": 1798909100,
+"seeded": true
+},
+"Tractable": {
+"at": 1798909100,
+"seeded": true
+},
+"Tradeweb": {
+"at": 1798909100,
+"seeded": true
+},
+"Trainline": {
+"at": 1798909100,
+"seeded": true
+},
+"Trend Micro": {
+"at": 1798909100
+},
+"TrueLayer": {
+"at": 1798909100,
+"seeded": true
+},
+"Twilio": {
+"at": 1798909100
+},
+"Uber": {
+"at": 1798909100,
+"seeded": true
+},
+"Unilever": {
+"at": 1798909100
+},
+"Unitary": {
+"at": 1798909100,
+"seeded": true
+},
+"Unity": {
+"at": 1798909100,
+"seeded": true
+},
+"Universal Quantum": {
+"at": 1798909100,
+"seeded": true
+},
+"V7": {
+"at": 1798909100,
+"seeded": true
+},
+"Vercel": {
+"at": 1798909100,
+"seeded": true
+},
+"Verition Fund Management": {
+"at": 1798909100,
+"seeded": true
+},
+"Virgin Media O2": {
+"at": 1798909100,
+"seeded": true
+},
+"Virtu Financial": {
+"at": 1798909100,
+"seeded": true
+},
+"Visa": {
+"at": 1798909100
+},
+"Warner Bros. Discovery": {
+"at": 1798909100,
+"seeded": true
+},
+"Wayve": {
+"at": 1798909100,
+"seeded": true
+},
+"Wells Fargo": {
+"at": 1798909100
+},
+"Winton": {
+"at": 1798909100,
+"seeded": true
+},
+"Wipro": {
+"at": 1798909100,
+"seeded": true
+},
+"Wise": {
+"at": 1798909100,
+"seeded": true
+},
+"Workday": {
+"at": 1798909100
+},
+"Workhuman": {
+"at": 1798909100,
+"seeded": true
+},
+"XTX Markets": {
+"at": 1798909100,
+"seeded": true
+},
+"Xero": {
+"at": 1798909100,
+"seeded": true
+},
+"ZScaler": {
+"at": 1798909100,
+"seeded": true
+},
+"Zendesk": {
+"at": 1798909100
+},
+"Zoopla": {
+"at": 1798909100,
+"seeded": true
+},
+"Zopa": {
+"at": 1798909100,
+"seeded": true
+}
+}
